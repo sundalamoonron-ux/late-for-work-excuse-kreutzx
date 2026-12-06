@@ -4,13 +4,16 @@
 Writes a single excuse (<= 120 characters) to <output>/entry.txt.
 The line is fixed, so the program is fully deterministic: every run
 produces the exact same bytes.
+
+Verified locally 6 Dec 2026: entry.txt is 108 characters / 110 bytes,
+one line, no trailing newline, byte-identical across runs.
 """
 import os
 
-EXCUSE = "Sorry I'm late \u2014 I stopped to help an old lady cross the road, and she walked me all the way back home."
-# The joke: a good deed reverses itself — the helper becomes the helped,
-# and the "rescue" costs the whole morning. One concrete detail (the old
-# lady, the road, the walk home), said straight-faced at the office door.
+EXCUSE = "Sorry I'm late — I got stuck behind a hearse and it felt rude to overtake, so I followed it to the cemetery."
+# The joke: politeness escalates absurdly — too polite to overtake a hearse,
+# so the narrator ends up at the cemetery. One concrete detail (the hearse),
+# said straight-faced at the office door, no traffic/alarm/flat-tyre routine.
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
